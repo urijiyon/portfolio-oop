@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>확인 사례 실행 결과</title>
+  <style>
+    body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; max-width: 960px; margin: 40px auto; padding: 0 20px; color: #1d1d1f; }
+    h1 { font-size: 24px; margin-bottom: 4px; }
+    #summary { font-size: 18px; font-weight: 700; margin: 12px 0 20px; }
+    .ok { color: #1a7f4b; } .bad { color: #c62828; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border: 1px solid #e3e3e3; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f6f6f6; }
+    td.result { font-weight: 700; white-space: nowrap; }
+    .cat { white-space: nowrap; color: #555; }
+  </style>
+</head>
+<body>
+  <h1>🧪 포트폴리오 객체 확인 사례</h1>
+  <p>이 페이지를 열면 <code>tests/tests.js</code>의 모든 사례가 자동으로 실행됩니다.</p>
+  <p id="summary"></p>
+  <table>
+    <thead><tr><th>분류</th><th>사례</th><th>입력·조건</th><th>예상 결과</th><th>실제 결과</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <script src="js/Problem.js"></script>
+  <script src="js/ProblemCatalog.js"></script>
+  <script src="js/ProblemFilter.js"></script>
+  <script src="js/Goal.js"></script>
+  <script src="js/data.js"></script>
+  <script src="tests/tests.js"></script>
+  <script>
+    let pass = 0;
+    const rows = document.getElementById("rows");
+    for (const [cat, name, input, expected, run] of TESTS) {
+      let result, ok;
+      try { run(); ok = true; result = "PASS ✅"; pass++; }
+      catch (e) { ok = false; result = "FAIL ❌ " + e.message; }
+      const tr = document.createElement("tr");
+      for (const [text, cls] of [[cat, "cat"], [name], [input], [expected], [result, "result " + (ok ? "ok" : "bad")]]) {
+        const td = document.createElement("td");
+        td.textContent = text;
+        if (cls) td.className = cls;
+        tr.append(td);
+      }
+      rows.append(tr);
+    }
+    const s = document.getElementById("summary");
+    s.textContent = `${TESTS.length}개 중 ${pass}개 통과`;
+    s.className = pass === TESTS.length ? "ok" : "bad";
+  </script>
+</body>
+</html>

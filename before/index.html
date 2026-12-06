@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>채지연 | Portfolio</title>
+  <meta name="description" content="Python · C · C++ 로 문제를 풀고 무언가를 만드는 개발자 채지연의 포트폴리오" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --card: #ffffff;
+      --ink: #1d1d1f;
+      --muted: #6b6b70;
+      --line: #e7e4dc;
+      --accent: #2f8f6b;
+      --accent-soft: #e6f3ec;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141414;
+        --card: #1c1c1e;
+        --ink: #f2f2f2;
+        --muted: #a1a1a6;
+        --line: #2c2c2e;
+        --accent: #5cc89c;
+        --accent-soft: #1f3129;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 72px 24px 96px; }
+
+    /* Hero */
+    .hero { margin-bottom: 64px; }
+    .hello { color: var(--accent); font-weight: 600; font-size: 15px; letter-spacing: .02em; }
+    h1 { font-size: clamp(36px, 7vw, 52px); line-height: 1.15; letter-spacing: -0.03em; margin: 10px 0 18px; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 520px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px;
+      background: var(--card); text-decoration: none; font-size: 14px; font-weight: 500;
+      transition: border-color .15s, transform .15s;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn svg { width: 16px; height: 16px; }
+
+    /* Sections */
+    section { margin-bottom: 56px; }
+    h2 {
+      font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+    }
+    p + p { margin-top: 10px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 6px 14px; border-radius: 8px; font-size: 14px; font-weight: 500;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .chip.plain { background: transparent; border: 1px solid var(--line); color: var(--ink); }
+
+    /* BOJ */
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
+    .stat { text-align: center; padding: 14px 8px; border-radius: 12px; background: var(--bg); }
+    .stat b { display: block; font-size: 28px; letter-spacing: -0.02em; color: var(--accent); }
+    .stat span { font-size: 13px; color: var(--muted); }
+    .problems { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+    .problems a {
+      display: flex; gap: 10px; align-items: baseline; padding: 10px 12px; border-radius: 10px;
+      text-decoration: none; border: 1px solid var(--line); font-size: 14px; transition: border-color .15s;
+    }
+    .problems a:hover { border-color: var(--accent); }
+    .problems .no { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; min-width: 44px; }
+    .card-foot { margin-top: 18px; font-size: 14px; }
+    .card-foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+
+    /* Timeline */
+    .timeline { list-style: none; border-left: 2px solid var(--line); padding-left: 20px; }
+    .timeline li { position: relative; margin-bottom: 18px; }
+    .timeline li::before {
+      content: ""; position: absolute; left: -27px; top: 9px; width: 12px; height: 12px;
+      border-radius: 50%; background: var(--accent); border: 3px solid var(--bg);
+    }
+    .timeline .when { font-size: 13px; color: var(--muted); }
+
+    /* Goals */
+    .goal-head { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 8px; }
+    .goal-num { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .goal-desc { font-size: 14px; color: var(--muted); }
+    .bar { height: 10px; border-radius: 999px; background: var(--bg); overflow: hidden; border: 1px solid var(--line); }
+    .fill { height: 100%; background: var(--accent); border-radius: 999px; }
+
+    /* Blog */
+    .post {
+      display: flex; align-items: center; gap: 12px; padding: 16px 18px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      text-decoration: none; transition: border-color .15s;
+    }
+    .post:hover { border-color: var(--accent); }
+    .post-tag { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+    .post-title { flex: 1; font-weight: 500; }
+    .post-arrow { color: var(--muted); }
+
+    footer { margin-top: 72px; font-size: 13px; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+
+    <header class="hero">
+      <p class="hello">👋 안녕하세요</p>
+      <h1>채지연입니다.</h1>
+      <p class="lead">언젠가 직접 만든 게임을 세상에 내놓고 싶은 컴퓨터공학부 학생입니다. 지금은 C로 백준 문제를 풀고, 배운 것은 블로그에 정리하며 기초를 다지고 있어요.</p>
+      <div class="links">
+        <a class="btn" href="https://github.com/urijiyon" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://blog.naver.com/9cheolbong9" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Blog
+        </a>
+        <a class="btn" href="https://www.acmicpc.net/user/9cheolbong9" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Baekjoon
+        </a>
+        <a class="btn" href="mailto:9cheolbong9@hufs.ac.kr">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          Email
+        </a>
+      </div>
+    </header>
+
+    <section>
+      <h2>About</h2>
+      <p>🏫 한국외국어대학교 컴퓨터공학부 2학년</p>
+      <p>🎮 코딩을 시작한 이유는 <b>게임 개발</b>을 해보고 싶어서예요. 좋아하는 게임을 하다 보면 "이건 어떻게 만들었을까?"가 늘 궁금했고, 언젠가 직접 만들어 보는 게 목표입니다.</p>
+      <p>그 전에 기초부터 탄탄히! 지금은 C언어로 알고리즘 문제를 풀면서 생각을 코드로 옮기는 연습을 하고 있어요.</p>
+    </section>
+
+    <section>
+      <h2>Tech Stack</h2>
+      <div class="chips" style="margin-bottom:10px">
+        <span class="chip">C</span>
+        <span class="chip">C++</span>
+        <span class="chip">Python</span>
+      </div>
+      <div class="chips">
+        <span class="chip plain">Git</span>
+        <span class="chip plain">GitHub</span>
+        <span class="chip plain">VS Code</span>
+        <span class="chip plain">Linux</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Problem Solving · Baekjoon</h2>
+      <div class="card">
+        <div class="stats">
+          <div class="stat"><b>9</b><span>맞은 문제</span></div>
+          <div class="stat"><b>37</b><span>제출</span></div>
+          <div class="stat"><b>C99</b><span>사용 언어</span></div>
+        </div>
+        <ul class="problems">
+          <li><a href="https://www.acmicpc.net/problem/2439" target="_blank" rel="noopener"><span class="no">2439</span>별 찍기 - 2</a></li>
+          <li><a href="https://www.acmicpc.net/problem/2480" target="_blank" rel="noopener"><span class="no">2480</span>주사위 세개</a></li>
+          <li><a href="https://www.acmicpc.net/problem/2525" target="_blank" rel="noopener"><span class="no">2525</span>오븐 시계</a></li>
+          <li><a href="https://www.acmicpc.net/problem/2739" target="_blank" rel="noopener"><span class="no">2739</span>구구단</a></li>
+          <li><a href="https://www.acmicpc.net/problem/2884" target="_blank" rel="noopener"><span class="no">2884</span>알람 시계</a></li>
+          <li><a href="https://www.acmicpc.net/problem/3003" target="_blank" rel="noopener"><span class="no">3003</span>킹, 퀸, 룩, 비숍, 나이트, 폰</a></li>
+          <li><a href="https://www.acmicpc.net/problem/5086" target="_blank" rel="noopener"><span class="no">5086</span>배수와 약수</a></li>
+          <li><a href="https://www.acmicpc.net/problem/10807" target="_blank" rel="noopener"><span class="no">10807</span>개수 세기</a></li>
+          <li><a href="https://www.acmicpc.net/problem/25304" target="_blank" rel="noopener"><span class="no">25304</span>영수증</a></li>
+        </ul>
+        <p class="card-foot"><a href="https://www.acmicpc.net/user/9cheolbong9" target="_blank" rel="noopener">백준 프로필 보기 →</a></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Goals</h2>
+      <div class="card">
+        <div class="goal">
+          <div class="goal-head"><span>🧩 백준 100문제 풀기</span><span class="goal-num">9 / 100</span></div>
+          <div class="bar"><div class="fill" style="width:9%"></div></div>
+        </div>
+        <div class="goal" style="margin-top:18px">
+          <div class="goal-head"><span>🎮 나만의 게임 만들어 보기</span><span class="goal-num">준비 중</span></div>
+          <p class="goal-desc">C/C++ 기초를 다진 뒤 간단한 2D 게임부터 도전할 예정이에요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Blog</h2>
+      <a class="post" href="https://blog.naver.com/9cheolbong9" target="_blank" rel="noopener">
+        <span class="post-tag">백준</span>
+        <span class="post-title">백준 5086번 · 배수와 약수 풀이</span>
+        <span class="post-arrow">→</span>
+      </a>
+      <p class="card-foot"><a href="https://blog.naver.com/9cheolbong9" target="_blank" rel="noopener">블로그 전체 보기 →</a></p>
+    </section>
+
+    <section>
+      <h2>Hobbies</h2>
+      <div class="chips">
+        <span class="chip plain">🎧 노래 듣기</span>
+        <span class="chip plain">🎬 영화 보기</span>      </div>
+    </section>
+
+    <section>
+      <h2>Log</h2>
+      <ul class="timeline">
+        <li><p class="when">2025.04 – 2025.06</p><p>백준 입문 · C(C99)로 조건문, 반복문, 1차원 배열 단계 풀이</p></li>
+        <li><p class="when">꾸준히</p><p>네이버 블로그에 공부 내용 정리 · <a href="https://blog.naver.com/9cheolbong9" target="_blank" rel="noopener">블로그 가기</a></p></li>
+        <li><p class="when">2026.11</p><p>GitHub 시작 · 프로필 README와 이 포트폴리오 페이지 제작</p></li>
+      </ul>
+    </section>
+
+    <footer>© 2026 채지연 · Hosted on GitHub Pages</footer>
+  </main>
+</body>
+</html>
