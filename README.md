@@ -154,4 +154,4 @@ portfolio-oop/
 
 - 글꼴: [Pretendard](https://github.com/orioncactus/pretendard) (SIL Open Font License)
 - 문제 정보·태그: [백준 온라인 저지](https://www.acmicpc.net/) 각 문제 페이지의 알고리즘 분류
-- AI 도구(Claude)의 도움을 받아 작성했으며, 설계와 동작은 위 확인 사례로 직접 검증했습니다.
+- AI 도구(Claude)의 도움을 받아 작성했으며 설계와 동작은 위 확인 사례로 직접 검증했습니다.
